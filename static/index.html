@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Saathi: voice-first help for people who are blind or have low vision. HAI course project, BITS Pilani.">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Saathi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="mark" id="title">Saathi<small lang="hi">साथी</small></div>
+  <button class="lang" id="langBtn" aria-label="Reply language: Auto">Auto</button>
+</header>
+
+<main id="stage" class="nocam">
+  <video id="cam" playsinline muted autoplay></video>
+  <img id="still" alt="">
+  <div id="nocam"><span>Tap anywhere on the screen to take a photo.</span></div>
+  <div id="busy" aria-hidden="true"></div>
+  <button id="tap" aria-label="Tap anywhere to take a photo and ask Saathi">
+    <div class="card" id="card">
+      <div class="status"><span class="pip" id="pip" aria-hidden="true"></span><span id="state">Ready</span></div>
+      <div id="answer">Hold the phone up and tap the screen.</div>
+      <div id="detail"></div>
+      <div class="hint" id="hint">Tap the screen to take a photo. Press Speak to ask a question.</div>
+    </div>
+  </button>
+</main>
+
+<nav aria-label="Mode">
+  <button data-mode="scene" aria-pressed="true"><span class="t">What's ahead</span><span class="h" lang="hi">सामने क्या है</span></button>
+  <button data-mode="read" aria-pressed="false"><span class="t">Read text</span><span class="h" lang="hi">पढ़िए</span></button>
+  <button data-mode="note" aria-pressed="false"><span class="t">Money</span><span class="h" lang="hi">कौन सा नोट</span></button>
+</nav>
+<div class="bar">
+  <button id="mic" aria-pressed="false">Speak</button>
+  <button id="more">More</button>
+  <button id="help" aria-label="Help. Press and hold to call your family member.">Help</button>
+</div>
+<div class="foot"><span>HAI course project, BITS Pilani</span></div>
+
+<input id="file" type="file" accept="image/*" capture="environment" class="sr" tabindex="-1" aria-hidden="true">
+
+<dialog id="study" aria-labelledby="studyTitle">
+  <div class="dl-h"><h2 id="studyTitle">Study settings</h2><button id="closeStudy">Close</button></div>
+  <div class="dl-b">
+    <label>Version being tested</label>
+    <div class="seg"><button data-cond="A" aria-pressed="false">A: Plain AI</button><button data-cond="B" aria-pressed="true">B: Saathi</button></div>
+    <p id="condNote"></p>
+    <label for="pid">Participant ID</label><input id="pid" placeholder="P01" autocomplete="off">
+    <label for="task">Task name</label><input id="task" placeholder="T03 medicine (blurred)" autocomplete="off">
+    <label for="phone">Family member to call for help</label><input id="phone" inputmode="tel" placeholder="+91 ..." autocomplete="off">
+
+    <label>Phone check</label>
+    <p id="checks">Checking…</p>
+    <div class="row"><button id="testHi" lang="hi">हिंदी आवाज़ जाँचें</button><button id="testEn">Test English voice</button></div>
+
+    <label>Study log</label>
+    <div class="row"><button class="pri" id="exportCsv">Download CSV</button><button id="clearLog">Clear log</button></div>
+    <p id="logNote"></p>
+    <div class="tw"><table><thead><tr><th>No.</th><th>Ver.</th><th>Mode</th><th>Sure?</th><th>ms</th><th>Question</th><th>Answer</th></tr></thead><tbody id="logBody"></tbody></table></div>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

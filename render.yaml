@@ -1,0 +1,16 @@
+# One free Render web service serves both the page and POST /ask (one https link, no CORS).
+services:
+  - type: web
+    name: saathi
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: GEMINI_API_KEY
+        sync: false   # Render asks you to paste it in the dashboard; it is never stored in git
+      - key: GEMINI_THINKING
+        value: low

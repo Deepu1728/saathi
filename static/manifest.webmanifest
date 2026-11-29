@@ -1,0 +1,11 @@
+{
+  "name": "Saathi",
+  "short_name": "Saathi",
+  "description": "Point the camera, hear what it is. Hindi and English.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
