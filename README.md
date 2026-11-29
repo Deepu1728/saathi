@@ -3,6 +3,8 @@
 A phone web app for people who are blind or have low vision. Point the camera, tap anywhere, and Saathi says what it is, out loud, in Hindi or English.
 HAI course project, BITS Pilani.
 
+**Live app:** https://saathi-wnxj.onrender.com  ·  Study settings: https://saathi-wnxj.onrender.com/#study
+
 ```
 saathi/
   app/main.py        FastAPI server: POST /ask, GET /health, serves the web page
