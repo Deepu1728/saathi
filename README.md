@@ -5,6 +5,8 @@ HAI course project, BITS Pilani.
 
 **Live app:** https://saathi-wnxj.onrender.com  ·  Study settings: https://saathi-wnxj.onrender.com/#study
 
+<img src="docs/qr.png" alt="QR code to open Saathi on a phone" width="220">
+
 ```
 saathi/
   app/main.py        FastAPI server: POST /ask, GET /health, serves the web page
